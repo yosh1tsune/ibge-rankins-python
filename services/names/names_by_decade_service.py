@@ -1,4 +1,4 @@
-from services.api.names_by_decade_request_service import NamesByDecadeRequestService
+from services.api.names.names_by_decade_request_service import NamesByDecadeRequestService
 
 class NamesByDecadeService:
   def __init__(self, names: str):
