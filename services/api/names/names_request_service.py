@@ -7,6 +7,5 @@ class NamesRequestService:
         return self.__response()
 
     def __response(self):
-        data = requests.get(self._url())
-        return data.json()
+        return requests.get(self._url()).json()
 
