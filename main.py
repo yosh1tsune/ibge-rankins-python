@@ -1,87 +1,94 @@
+from textwrap import dedent
+
 from services.names.names_by_decade_service import NamesByDecadeService
 from services.names.names_by_locality_service import NamesByLocalityService
 
 from services.api.localities.city_request_service import CityRequestService
 from services.api.localities.state_request_service import StateRequestService
 
-opcao = ''
 
-while opcao != '4':
-    print("""
-        Escolha uma das seguintes opções:
-        1 - Rankings por UF
-        2 - Rankings por cidade
-        3 - Frequencia de um nome por década
-        4 - Sair
-    """)
+class Main:
+    def execute(self):
+        opcao = ''
 
-    opcao = input("Selecione uma das opções acima para prosseguir: \n")
+        while opcao != '4':
+            print(dedent("""
+                Escolha uma das seguintes opções:
+                1 - Rankings por UF
+                2 - Rankings por cidade
+                3 - Frequencia de um nome por década
+                4 - Sair
+            """))
 
-    resultado = ''
+            opcao = input("Selecione uma das opções acima para prosseguir: \n")
 
-    match opcao:
-        case "1":
-            localidade = ''
+            resultado = ''
 
-            while localidade != 'ok':
-                localidade = input("Digite a sigla de um Estado para ver os rankings ou 'ok' para retornar:\n")
+            match opcao:
+                case "1":
+                    localidade = ''
 
-                if len(localidade) != 2:
-                    print("Entrada inválida. Insira apenas os dois caracteres da sigla da UF desejada.\n")
+                    while localidade != 'ok':
+                        localidade = input("Digite a sigla de um Estado para ver os rankings ou 'ok' para retornar:\n")
+
+                        if len(localidade) != 2:
+                            print("Entrada inválida. Insira apenas os dois caracteres da sigla da UF desejada.\n")
+                            continue
+
+                        dados = StateRequestService(localidade).execute()
+
+                        if dados:
+                            resultado = NamesByLocalityService(dados['id']).execute()
+                            print(resultado)
+                        else:
+                            print("UF não encontrada. Revise a entrada e insira uma sigla válida.\n")
+
                     continue
 
-                dados = StateRequestService(localidade).execute()
+                case "2":
+                    localidade = ''
 
-                if dados:
-                    resultado = NamesByLocalityService(dados['id']).execute()
-                    print(resultado)
-                else:
-                    print("UF não encontrada. Revise a entrada e insira uma sigla válida.\n")
+                    while localidade != 'ok':
+                        localidade = input(dedent("""
+                            Digite uma cidade (com acentos) e a sigla de sua UF, separados
+                            por virgula (Ex: São Paulo, SP), para ver os rankings ou 'ok' para retornar:
+                        """))
 
-            continue
+                        if localidade == 'ok':
+                            continue
 
-        case "2":
-            localidade = ''
+                        dados = CityRequestService(localidade).execute()
 
-            while localidade != 'ok':
-                localidade = input("""
-                    Digite uma cidade (com acentos) e a sigla de sua UF, separados
-                    por virgula (Ex: São Paulo, SP), para ver os rankings ou 'ok' para retornar:
-                """)
+                        if dados:
+                            resultado = NamesByLocalityService(dados['id']).execute()
+                            print(resultado)
+                        else:
+                            print("Município não encontrado. Revise a entrada e insira um município válido.\n")
 
-                if localidade == 'ok':
                     continue
+                case "3":
+                    nomes = ''
 
-                dados = CityRequestService(localidade).execute()
+                    while nomes != 'ok':
+                        nomes = input(dedent("""
+                            A base de dados do IBGE não leva em conta nomes compostos (Ex: João Carlos), utilize apenas o primeiro
+                            nome. Digite um ou mais nomes, separados por vírgula, para ver sua frequência de uso por década ou 'ok'
+                            para retornar:
+                        """))
 
-                if dados:
-                    resultado = NamesByLocalityService(dados['id']).execute()
-                    print(resultado)
-                else:
-                    print("Município não encontrado. Revise a entrada e insira um município válido.\n")
+                        if nomes == 'ok':
+                            continue
 
-            continue
-        case "3":
-            nomes = ''
+                        resultado = NamesByDecadeService(nomes).execute()
+                        if resultado:
+                            print(resultado)
+                        else:
+                            print("Sem dados para o nome informado.\n")
 
-            while nomes != 'ok':
-                nomes = input("""
-                    A base de dados do IBGE não leva em conta nomes compostos (Ex: João Carlos), utilize apenas o primeiro
-                    nome. Digite um ou mais nomes, separados por vírgula, para ver sua frequência de uso por década ou 'ok'
-                    para retornar:
-                """)
-
-                if nomes == 'ok':
                     continue
+                case "4":
+                    print("Sair")
+                case _:
+                    print("Opção inválida")
 
-                resultado = NamesByDecadeService(nomes).execute()
-                if resultado:
-                    print(resultado)
-                else:
-                    print("Sem dados para o nome informado.\n")
-
-            continue
-        case "4":
-            print("Sair")
-        case _:
-            print("Opção inválida")
+Main().execute()
