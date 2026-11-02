@@ -6,7 +6,6 @@ from services.names.names_by_locality_service import NamesByLocalityService
 from services.api.localities.city_request_service import CityRequestService
 from services.api.localities.state_request_service import StateRequestService
 
-
 class Main:
     def execute(self):
         opcao = ''
@@ -22,73 +21,76 @@ class Main:
 
             opcao = input("Selecione uma das opções acima para prosseguir: \n")
 
-            resultado = ''
+            self.__opcoes__(opcao=opcao)
 
-            match opcao:
-                case "1":
-                    localidade = ''
+    def __opcoes__(self, opcao):
+        match opcao:
+            case "1":
+                self.__nomes_por_uf__()
+            case "2":
+                self.__nomes_por_municipio__()
+            case "3":
+                self.__quantidade_por_decada__()
+            case "4":
+                print("Sair")
+            case _:
+                print("Opção inválida")
 
-                    while localidade != 'ok':
-                        localidade = input("Digite a sigla de um Estado para ver os rankings ou 'ok' para retornar:\n")
+    def __nomes_por_uf__(self):
+        localidade = ''
 
-                        if len(localidade) != 2:
-                            print("Entrada inválida. Insira apenas os dois caracteres da sigla da UF desejada.\n")
-                            continue
+        while localidade != 'ok':
+            localidade = input("Digite a sigla de um Estado para ver os rankings ou 'ok' para retornar:\n")
 
-                        dados = StateRequestService(localidade).execute()
+            if len(localidade) != 2:
+                print("Entrada inválida. Insira apenas os dois caracteres da sigla da UF desejada.\n")
+                continue
 
-                        if dados:
-                            resultado = NamesByLocalityService(dados['id']).execute()
-                            print(resultado)
-                        else:
-                            print("UF não encontrada. Revise a entrada e insira uma sigla válida.\n")
+            dados = StateRequestService(localidade).execute()
 
-                    continue
+            if dados:
+                resultado = NamesByLocalityService(dados['id']).execute()
+                print(resultado)
+            else:
+                print("UF não encontrada. Revise a entrada e insira uma sigla válida.\n")
 
-                case "2":
-                    localidade = ''
+    def __nomes_por_municipio__(self):
+        localidade = ''
 
-                    while localidade != 'ok':
-                        localidade = input(dedent("""
-                            Digite uma cidade (com acentos) e a sigla de sua UF, separados
-                            por virgula (Ex: São Paulo, SP), para ver os rankings ou 'ok' para retornar:
-                        """))
+        while localidade != 'ok':
+            localidade = input(dedent("""
+                Digite uma cidade (com acentos) e a sigla de sua UF, separados
+                por virgula (Ex: São Paulo, SP), para ver os rankings ou 'ok' para retornar:
+            """))
 
-                        if localidade == 'ok':
-                            continue
+            if localidade == 'ok':
+                continue
 
-                        dados = CityRequestService(localidade).execute()
+            dados = CityRequestService(localidade).execute()
 
-                        if dados:
-                            resultado = NamesByLocalityService(dados['id']).execute()
-                            print(resultado)
-                        else:
-                            print("Município não encontrado. Revise a entrada e insira um município válido.\n")
+            if dados:
+                resultado = NamesByLocalityService(dados['id']).execute()
+                print(resultado)
+            else:
+                print("Município não encontrado. Revise a entrada e insira um município válido.\n")
 
-                    continue
-                case "3":
-                    nomes = ''
+    def __quantidade_por_decada__(self):
+        nomes = ''
 
-                    while nomes != 'ok':
-                        nomes = input(dedent("""
-                            A base de dados do IBGE não leva em conta nomes compostos (Ex: João Carlos), utilize apenas o primeiro
-                            nome. Digite um ou mais nomes, separados por vírgula, para ver sua frequência de uso por década ou 'ok'
-                            para retornar:
-                        """))
+        while nomes != 'ok':
+            nomes = input(dedent("""
+                A base de dados do IBGE não leva em conta nomes compostos (Ex: João Carlos), utilize apenas o primeiro
+                nome. Digite um ou mais nomes, separados por vírgula, para ver sua frequência de uso por década ou 'ok'
+                para retornar:
+            """))
 
-                        if nomes == 'ok':
-                            continue
+            if nomes == 'ok':
+                continue
 
-                        resultado = NamesByDecadeService(nomes).execute()
-                        if resultado:
-                            print(resultado)
-                        else:
-                            print("Sem dados para o nome informado.\n")
-
-                    continue
-                case "4":
-                    print("Sair")
-                case _:
-                    print("Opção inválida")
+            resultado = NamesByDecadeService(nomes).execute()
+            if resultado:
+                print(resultado)
+            else:
+                print("Sem dados para o nome informado.\n")
 
 Main().execute()
