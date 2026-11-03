@@ -6,8 +6,6 @@ from services.names.names_by_locality_service import NamesByLocalityService
 from services.api.localities.city_request_service import CityRequestService
 from services.api.localities.state_request_service import StateRequestService
 
-from services.tables.decades_table_service import DecadesTableService
-
 class Main:
     def execute(self):
         opcao = ''
@@ -89,10 +87,6 @@ class Main:
             if nomes == 'ok':
                 continue
 
-            resultado = NamesByDecadeService(nomes).execute()
-            if resultado:
-                DecadesTableService(data=resultado).execute()
-            else:
-                print("Sem dados para o nome informado.\n")
+            NamesByDecadeService(nomes).execute()
 
 Main().execute()
