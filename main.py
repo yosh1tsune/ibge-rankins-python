@@ -45,20 +45,20 @@ class Main:
                 print("Entrada inválida. Insira apenas os dois caracteres da sigla da UF desejada.\n")
                 continue
 
-            print(NamesByLocalityService(localidade, 'uf').execute())
+            NamesByLocalityService(localidade, 'uf').execute()
 
     def __nomes_por_municipio__(self):
         localidade = ''
 
         while localidade != 'ok':
             localidade = input(dedent("""
-                Digite uma cidade (com acentos) e a sigla de sua UF, separados
-                por virgula (Ex: São Paulo, SP), para ver os rankings ou 'ok' para retornar:
+                Digite uma cidade e a sigla de sua UF, separados por virgula (Ex: São Paulo, SP), para ver os rankings
+                ou 'ok' para retornar:
             """))
 
             if localidade == 'ok': continue
 
-            print(NamesByLocalityService(localidade, 'municipio').execute())
+            NamesByLocalityService(localidade, 'municipio').execute()
 
     def __quantidade_por_decada__(self):
         nomes = ''
