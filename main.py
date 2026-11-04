@@ -3,9 +3,6 @@ from textwrap import dedent
 from services.names.names_by_decade_service import NamesByDecadeService
 from services.names.names_by_locality_service import NamesByLocalityService
 
-from services.api.localities.city_request_service import CityRequestService
-from services.api.localities.state_request_service import StateRequestService
-
 class Main:
     def execute(self):
         opcao = ''
@@ -42,17 +39,13 @@ class Main:
         while localidade != 'ok':
             localidade = input("Digite a sigla de um Estado para ver os rankings ou 'ok' para retornar:\n")
 
+            if localidade == 'ok': continue
+
             if len(localidade) != 2:
                 print("Entrada inválida. Insira apenas os dois caracteres da sigla da UF desejada.\n")
                 continue
 
-            dados = StateRequestService(localidade).execute()
-
-            if dados:
-                resultado = NamesByLocalityService(dados['id']).execute()
-                print(resultado)
-            else:
-                print("UF não encontrada. Revise a entrada e insira uma sigla válida.\n")
+            print(NamesByLocalityService(localidade, 'uf').execute())
 
     def __nomes_por_municipio__(self):
         localidade = ''
@@ -63,16 +56,9 @@ class Main:
                 por virgula (Ex: São Paulo, SP), para ver os rankings ou 'ok' para retornar:
             """))
 
-            if localidade == 'ok':
-                continue
+            if localidade == 'ok': continue
 
-            dados = CityRequestService(localidade).execute()
-
-            if dados:
-                resultado = NamesByLocalityService(dados['id']).execute()
-                print(resultado)
-            else:
-                print("Município não encontrado. Revise a entrada e insira um município válido.\n")
+            print(NamesByLocalityService(localidade, 'municipio').execute())
 
     def __quantidade_por_decada__(self):
         nomes = ''
