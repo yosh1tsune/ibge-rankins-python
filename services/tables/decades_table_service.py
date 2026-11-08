@@ -7,16 +7,19 @@ class DecadesTableService:
         self.table = Table(title=f"Frequência de registros por década: {data[0]['nome']}")
 
     def execute(self):
+        self.__build_columns()
+
+        self.__build_rows()
+
+        Console().print(self.table)
+
+    def __build_columns(self):
         self.table.add_column("Período")
         for response in self.data:
           self.table.add_column(f"Frequência {response['nome']}")
 
-        self.__build_rows__()
-
-        Console().print(self.table)
-
-    def __build_rows__(self):
-        self.rows = self.__rows__()
+    def __build_rows(self):
+        self.rows = self.__rows()
         for row in self.rows:
             for response in self.data:
                 for results in response.get("res", []):
@@ -27,7 +30,7 @@ class DecadesTableService:
 
         return self.table
 
-    def __rows__(self):
+    def __rows(self):
         return [
           ['1930['], ['[1930,1940['], ['[1940,1950['], ['[1950,1960['],
           ['[1960,1970['], ['[1970,1980['], ['[1980,1990['], ['[1990,2000['],

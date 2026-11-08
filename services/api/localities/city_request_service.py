@@ -3,7 +3,7 @@ from services.api.localities.locality_request_service import LocalityRequestServ
 
 class CityRequestService(LocalityRequestService):
     def __init__(self, name: str):
-        self.name = self.__remover_acentos(self.__format_name(name))
+        self.name = self.__remove_special_characters(self.__format_name(name))
 
     def execute(self):
         if self.name: return super().execute()
@@ -12,7 +12,7 @@ class CityRequestService(LocalityRequestService):
         return f"{self.ENDPOINT}/municipios/{self.name}"
 
     @staticmethod
-    def __remover_acentos(texto):
+    def __remove_special_characters(texto):
         return unicodedata.normalize('NFKD', texto).encode('ASCII', 'ignore').decode('ASCII')
 
     @staticmethod

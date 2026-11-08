@@ -4,9 +4,9 @@ from services.api.localities.city_request_service import CityRequestService
 from services.tables.localities_table_service import LocalitiesTableService
 
 class NamesByLocalityService:
-    def __init__(self, localidade: str, tipo: str):
-      self.localidade = localidade
-      self.tipo = tipo
+    def __init__(self, locality_name: str, locality_type: str):
+      self.locality_name = locality_name
+      self.locality_type = locality_type
       self.locality_data = self.__locality_data()
 
     def execute(self):
@@ -14,9 +14,9 @@ class NamesByLocalityService:
 
     def __table(self):
         if not self.locality_data:
-          if self.tipo == 'uf':
+          if self.locality_type == 'uf':
               print("UF não encontrada. Revise a entrada e insira uma sigla válida.\n")
-          elif self.tipo == 'municipio':
+          elif self.locality_type == 'municipio':
               print("Município não encontrado. Revise a entrada e insira um município válido.\n")
 
           return
@@ -25,10 +25,10 @@ class NamesByLocalityService:
         if response: LocalitiesTableService(response, self.locality_data['nome']).execute()
 
     def __locality_data(self):
-        if self.tipo == 'uf':
-            return StateRequestService(self.localidade).execute()
-        elif self.tipo == 'municipio':
-            return CityRequestService(self.localidade).execute()
+        if self.locality_type == 'uf':
+            return StateRequestService(self.locality_name).execute()
+        elif self.locality_type == 'municipio':
+            return CityRequestService(self.locality_name).execute()
 
     def _response(self):
       return NamesByLocalityRequestService(name=self.locality_data['id']).execute()

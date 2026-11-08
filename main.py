@@ -43,7 +43,7 @@ class Main:
                 print("Entrada inválida. Insira apenas os dois caracteres da sigla da UF desejada.\n")
                 continue
 
-            NamesByLocalityService(locality, 'uf').execute()
+            NamesByLocalityService(locality_name=locality, locality_type='uf').execute()
 
     def __names_by_city(self):
         while True:
@@ -54,7 +54,7 @@ class Main:
 
             if locality == 'ok': break
 
-            NamesByLocalityService(locality, 'municipio').execute()
+            NamesByLocalityService(locality_name=locality, locality_type='municipio').execute()
 
     def __ranking_per_decade(self):
         while True:
