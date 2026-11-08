@@ -4,8 +4,13 @@ class LocalityRequestService:
     ENDPOINT = 'https://servicodados.ibge.gov.br/api/v1/localidades'
 
     def execute(self):
-        return self.__response()
+        return self._response()
 
-    def __response(self):
-        return requests.get(self._url()).json()
+    def _response(self):
+        try:
+            response = requests.get(url=self._url())
+            response.raise_for_status()
+            return response.json()
+        except:
+            return
 

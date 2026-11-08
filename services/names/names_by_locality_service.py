@@ -21,6 +21,10 @@ class NamesByLocalityService:
 
           return
 
+        if isinstance(self.locality_data, list) and self.locality_type == 'municipio':
+            print("Existe mais de um município com este nome no Brasil. Insira também a sigla, separada por virgula. Ex: São Paulo, SP")
+            return
+
         response = self._response()
         if response: LocalitiesTableService(response, self.locality_data['nome']).execute()
 

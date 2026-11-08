@@ -7,5 +7,10 @@ class NamesRequestService:
         return self.__response()
 
     def __response(self):
-        return requests.get(self._url()).json()
+        try:
+            response = requests.get(self._url()).json()
+            response.raise_for_status
+            return response
+        except:
+            return
 
