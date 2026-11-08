@@ -5,9 +5,7 @@ from services.names.names_by_locality_service import NamesByLocalityService
 
 class Main:
     def execute(self):
-        opcao = ''
-
-        while opcao != '4':
+        while True:
             print(dedent("""
                 Escolha uma das seguintes opções:
                 1 - Rankings por UF
@@ -16,63 +14,58 @@ class Main:
                 4 - Sair
             """))
 
-            opcao = input("Selecione uma das opções acima para prosseguir: \n")
+            option = input("Selecione uma das opções acima para prosseguir: \n")
 
-            self.__opcoes__(opcao=opcao)
+            if option == '4': break
 
-    def __opcoes__(self, opcao):
-        match opcao:
+            self.__options(option=option)
+
+    def __options(self, option):
+        match option:
             case "1":
-                self.__nomes_por_uf__()
+                self.__names_by_uf()
             case "2":
-                self.__nomes_por_municipio__()
+                self.__names_by_city()
             case "3":
-                self.__quantidade_por_decada__()
+                self.__ranking_per_decade()
             case "4":
                 print("Sair")
             case _:
                 print("Opção inválida")
 
-    def __nomes_por_uf__(self):
-        localidade = ''
+    def __names_by_uf(self):
+        while True:
+            locality = input("Digite a sigla de um Estado para ver os rankings ou 'ok' para retornar:\n")
 
-        while localidade != 'ok':
-            localidade = input("Digite a sigla de um Estado para ver os rankings ou 'ok' para retornar:\n")
+            if locality == 'ok': break
 
-            if localidade == 'ok': continue
-
-            if len(localidade) != 2:
+            if len(locality) != 2:
                 print("Entrada inválida. Insira apenas os dois caracteres da sigla da UF desejada.\n")
                 continue
 
-            NamesByLocalityService(localidade, 'uf').execute()
+            NamesByLocalityService(locality, 'uf').execute()
 
-    def __nomes_por_municipio__(self):
-        localidade = ''
-
-        while localidade != 'ok':
-            localidade = input(dedent("""
+    def __names_by_city(self):
+        while True:
+            locality = input(dedent("""
                 Digite uma cidade e a sigla de sua UF, separados por virgula (Ex: São Paulo, SP), para ver os rankings
                 ou 'ok' para retornar:
             """))
 
-            if localidade == 'ok': continue
+            if locality == 'ok': break
 
-            NamesByLocalityService(localidade, 'municipio').execute()
+            NamesByLocalityService(locality, 'municipio').execute()
 
-    def __quantidade_por_decada__(self):
-        nomes = ''
-
-        while nomes != 'ok':
-            nomes = input(dedent("""
+    def __ranking_per_decade(self):
+        while True:
+            names = input(dedent("""
                 A base de dados do IBGE não leva em conta nomes compostos (Ex: João Carlos), utilize apenas o primeiro
                 nome. Digite um ou mais nomes, separados por vírgula, para ver sua frequência de uso por década ou 'ok'
                 para retornar:
             """))
 
-            if nomes == 'ok':
-                continue
+            if names == 'ok': break
 
-            NamesByDecadeService(nomes).execute()
+            NamesByDecadeService(names).execute()
 
 Main().execute()
