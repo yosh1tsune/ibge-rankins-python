@@ -8,9 +8,9 @@ class NamesRequestService:
 
     def __response(self):
         try:
-            response = requests.get(self._url()).json()
-            response.raise_for_status
-            return response
+            response = requests.get(self._url())
+            response.raise_for_status()
+            return response.json()
         except:
             return
 
