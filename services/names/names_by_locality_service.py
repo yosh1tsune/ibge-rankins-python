@@ -26,7 +26,7 @@ class NamesByLocalityService:
             return
 
         response = self._response()
-        print(response)
+
         if response: LocalitiesTableService(response, self.locality_data['nome']).execute()
 
     def __locality_data(self):
