@@ -3,10 +3,17 @@ from services.tables.table_service import TableService
 
 
 class LocalitiesTableService(TableService):
-    def __init__(self, data, locality_name):
+    def __init__(self, data, locality_name, uf = ''):
         super().__init__(data)
         self.locality_name = locality_name
-        self.table = Table(title=f"Ranking de nomes mais registrados: {locality_name}")
+        self.uf = uf
+        self.table = Table(title=self._build_title())
+
+    def _build_title(self):
+      if self.uf:
+        return f"Ranking de nomes mais registrados: {self.locality_name}, {self.uf}"
+      else:
+        return f"Ranking de nomes mais registrados: {self.locality_name}"
 
     def _build_columns(self):
         self.table.add_column("Posição")

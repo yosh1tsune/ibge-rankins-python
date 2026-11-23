@@ -27,13 +27,19 @@ class NamesByLocalityService:
 
         response = self._response()
 
-        if response: LocalitiesTableService(response, self.locality_data['nome']).execute()
+        if response: LocalitiesTableService(response, self.locality_data['nome'], uf = self.__uf()).execute()
 
     def __locality_data(self):
         if self.locality_type == 'uf':
             return StateRequestService(self.locality_name).execute()
         elif self.locality_type == 'municipio':
             return CityRequestService(self.locality_name).execute()
+
+    def __uf(self):
+       if self.locality_type == 'municipio':
+          return self.locality_data['microrregiao']['mesorregiao']['UF']['sigla']
+       else:
+          return ''
 
     def _response(self):
       return NamesByLocalityRequestService(id=self.locality_data['id']).execute()
